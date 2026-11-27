@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>测测你的潜意识最害怕失去什么 · 心境笺</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  /* ============ 基础与变量 ============ */
+  :root {
+    --bg: #f5efe3;
+    --bg-2: #ece3d2;
+    --card: #fbf6ec;
+    --green: #2f4a3e;
+    --green-deep: #22382f;
+    --gold: #b8924f;
+    --gold-soft: #d8bd82;
+    --ink: #2b2822;
+    --ink-soft: #6e6455;
+    --line: rgba(47, 74, 62, 0.16);
+    --line-soft: rgba(47, 74, 62, 0.1);
+    --radius: 18px;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* 背景氛围层 */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url("https://aka.doubaocdn.com/s/v90Ou3xDQ3");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .bg-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(245,239,227,0.72) 0%, rgba(245,239,227,0.86) 55%, rgba(236,227,210,0.92) 100%);
+    pointer-events: none;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 28px 20px 48px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ============ 视图切换 ============ */
+  .view { display: none; flex: 1; flex-direction: column; }
+  .view.active { display: flex; animation: viewIn 0.45s ease both; }
+
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ 首页 ============ */
+  .home {
+    justify-content: center;
+    text-align: center;
+    gap: 26px;
+    padding: 24px 0;
+  }
+
+  .home .seal {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto;
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    text-align: center;
+    transform: rotate(-6deg);
+    background: rgba(47, 74, 62, 0.06);
+  }
+
+  .home .eyebrow {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+  }
+
+  .home h1 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(28px, 7vw, 40px);
+    line-height: 1.4;
+    color: var(--green-deep);
+    letter-spacing: 2px;
+  }
+  .home h1 .accent { color: var(--gold); }
+
+  .home .rule {
+    width: 56px;
+    height: 1px;
+    background: var(--line);
+    margin: 0 auto;
+  }
+
+  .home .sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .home .meta {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    align-self: center;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--bg);
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    padding: 15px 46px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 26px rgba(47, 74, 62, 0.24);
+  }
+  .btn-primary:hover { background: var(--green-deep); transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--green); }
+  .btn-ghost.hidden { visibility: hidden; }
+
+  .home .disclaimer {
+    font-size: 12px;
+    color: rgba(110, 100, 85, 0.7);
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* ============ 答题页 ============ */
+  .quiz-head { margin-bottom: 22px; }
+
+  .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .quiz-top .label {
+    font-family: var(--serif);
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--green);
+  }
+  .quiz-top .count {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(184, 146, 79, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: 0 14px 34px rgba(47, 74, 62, 0.08);
+  }
+
+  .question-card .q-eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .question-card h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(19px, 4.6vw, 23px);
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 26px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 14px; }
+
+  .option {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    text-align: left;
+    background: rgba(236, 227, 210, 0.35);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    padding: 16px 16px;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    font-family: var(--sans);
+    transition: border-color 0.22s ease, background 0.22s ease, transform 0.18s ease;
+    width: 100%;
+  }
+  .option:hover { border-color: var(--gold); background: rgba(184, 146, 79, 0.08); }
+  .option .badge {
+    flex: 0 0 28px;
+    height: 28px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--gold);
+    margin-top: 1px;
+  }
+  .option.selected {
+    border-color: var(--green);
+    background: rgba(47, 74, 62, 0.09);
+  }
+  .option.selected .badge {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--bg);
+  }
+  .option:active { transform: scale(0.99); }
+
+  .quiz-foot {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-next {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--bg);
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: background 0.22s ease, opacity 0.22s ease;
+  }
+  .btn-next:disabled {
+    background: #b7ad97;
+    border-color: #b7ad97;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .quiz-tip {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* ============ 结果页 ============ */
+  .result { gap: 20px; }
+
+  .result-header {
+    text-align: center;
+    padding: 18px 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .result-seal {
+    width: 92px;
+    height: 92px;
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--serif);
+    color: var(--green);
+    background: rgba(47, 74, 62, 0.06);
+    transform: rotate(-5deg);
+    line-height: 1.35;
+    padding: 10px;
+  }
+  .result-seal .seal-inner { font-size: 13px; letter-spacing: 1px; font-weight: 700; }
+
+  .result-kicker {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--gold);
+  }
+
+  .result-name {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(24px, 6vw, 32px);
+    color: var(--green-deep);
+    letter-spacing: 2px;
+    line-height: 1.45;
+  }
+
+  .result-tag {
+    font-size: 13px;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 16px;
+  }
+
+  .result-line {
+    font-family: var(--serif);
+    font-size: clamp(16px, 4vw, 19px);
+    color: var(--green);
+    text-align: center;
+    line-height: 1.8;
+    max-width: 440px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 10px 26px rgba(47, 74, 62, 0.06);
+  }
+  .result-card h3 {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .result-card h3::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .result-card p { font-size: 14.5px; color: var(--ink); }
+
+  .traits { display: flex; flex-direction: column; gap: 10px; }
+  .traits li {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+  .traits li::before {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 11px;
+  }
+
+  .result-card.easter {
+    border-style: dashed;
+    border-color: rgba(184, 146, 79, 0.45);
+  }
+  .result-card.easter h3 { color: var(--gold); }
+
+  /* 得分分布 */
+  .score-list { display: flex; flex-direction: column; gap: 14px; }
+  .score-row { display: flex; flex-direction: column; gap: 6px; }
+  .score-row .score-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .score-row.main .score-top { color: var(--green); font-weight: 600; }
+  .score-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(184, 146, 79, 0.14);
+    overflow: hidden;
+  }
+  .score-bar .fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    transition: width 0.5s ease;
+  }
+  .score-row.main .fill { background: var(--green); }
+
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .result-note { font-size: 12px; color: var(--ink-soft); text-align: center; }
+
+  /* ============ 锁屏验证页 ============ */
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(155deg, #22382f 0%, #2f4a3e 48%, #4a5f49 100%);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  .lock-screen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* 柔和光效光斑 */
+  .lock-screen .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .lock-screen .glow-1 {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    right: -60px;
+    background: rgba(216, 189, 130, 0.28);
+  }
+  .lock-screen .glow-2 {
+    width: 280px;
+    height: 280px;
+    bottom: -70px;
+    left: -50px;
+    background: rgba(184, 146, 79, 0.22);
+  }
+
+  .lock-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    background: rgba(251, 246, 236, 0.08);
+    border: 1px solid rgba(216, 189, 130, 0.28);
+    border-radius: 24px;
+    padding: 38px 28px 32px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(20, 34, 28, 0.35);
+    animation: lockIn 0.6s ease both;
+  }
+  @keyframes lockIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .lock-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    background: rgba(216, 189, 130, 0.14);
+    border: 1px solid rgba(216, 189, 130, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-soft);
+  }
+  .lock-icon svg { width: 30px; height: 30px; }
+
+  .lock-card .lock-eyebrow {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+  }
+  .lock-card h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 23px;
+    color: var(--paper);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .lock-card .lock-sub {
+    font-size: 13px;
+    color: rgba(242, 234, 217, 0.7);
+    margin-bottom: 26px;
+  }
+
+  .lock-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(251, 246, 236, 0.1);
+    border: 1px solid rgba(216, 189, 130, 0.3);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .lock-field:focus-within {
+    border-color: var(--gold-soft);
+    background: rgba(251, 246, 236, 0.14);
+  }
+  .lock-field input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-size: 16px;
+    letter-spacing: 4px;
+    padding: 15px 14px;
+    font-family: var(--sans);
+  }
+  .lock-field input::placeholder {
+    color: rgba(242, 234, 217, 0.4);
+    letter-spacing: 2px;
+  }
+  .lock-field .toggle-pwd {
+    flex: 0 0 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lock-field .toggle-pwd svg { width: 20px; height: 20px; }
+
+  .lock-error {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #e8a39a;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .lock-error.show { opacity: 1; }
+
+  .btn-lock {
+    width: 100%;
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: #22382f;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    border: none;
+    border-radius: 14px;
+    padding: 14px 0;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+    box-shadow: 0 12px 28px rgba(184, 146, 79, 0.3);
+  }
+  .btn-lock:hover { transform: translateY(-2px); }
+  .btn-lock:active { transform: translateY(0); }
+
+  .lock-hint {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: rgba(242, 234, 217, 0.45);
+  }
+
+  /* 原网页解锁后的淡入 */
+  .wrap.fade-in { animation: viewIn 0.6s ease both; }
+
+  /* ============ 响应式 ============ */
+  @media (max-width: 480px) {
+    .wrap { padding: 22px 16px 40px; }
+    .question-card { padding: 22px 18px; }
+    .option { padding: 14px; gap: 12px; font-size: 14.5px; }
+    .result-card { padding: 18px; }
+    .btn-next { padding: 11px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view.active { animation: none; }
+    .progress-fill, .option, .btn-primary, .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-mask"></div>
+
+  <!-- ============ 锁屏验证页 ============ -->
+  <div class="lock-screen" id="view-lock">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="lock-card">
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10" width="14" height="10" rx="2.5"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          <circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+      <div class="lock-eyebrow">心境笺 · 入口验证</div>
+      <h1>进入前请先验证</h1>
+      <p class="lock-sub">这是一份属于你的潜意识探索，输入访问密码继续</p>
+
+      <div class="lock-field">
+        <input type="password" id="lock-pwd" placeholder="请输入密码" maxlength="6" autocomplete="off">
+        <button type="button" class="toggle-pwd" id="toggle-pwd" aria-label="显示或隐藏密码">
+          <svg id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="2.6"></circle>
+          </svg>
+          <svg id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M3 4l18 16"></path>
+            <path d="M10.5 7.2A9.8 9.8 0 0 1 12 7.5c6.5 0 10 4.5 10 4.5a17.6 17.6 0 0 1-3.2 3.9M6.1 8.3A16.9 16.9 0 0 0 2 12s3.5 4.5 10 4.5c1.4 0 2.7-.3 3.9-.8"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lock-error" id="lock-error">密码不正确，请重新输入哦～</div>
+      <button class="btn-lock" id="btn-enter">进入测试</button>
+      <p class="lock-hint">本次访问验证通过后，刷新页面无需重复输入</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ 视图：首页 ============ -->
+    <section class="view" id="view-home" data-route="home">
+      <div class="home">
+        <div class="seal">心境<br>笺</div>
+        <div class="eyebrow">心理探索 · 趣味测试</div>
+        <h1>测测你的潜意识<br><span class="accent">最害怕失去什么</span></h1>
+        <div class="rule"></div>
+        <p class="sub">四十道日常情境选择题，不问常识、不考理论，只看你本能里最在意、最珍惜的东西。</p>
+        <div class="meta">
+          <span>共 40 题</span>
+          <span>约 5 分钟</span>
+          <span>8 种内心画像</span>
+        </div>
+        <button class="btn-primary" id="btn-start">开始测试</button>
+        <p class="disclaimer">本测试仅用于趣味娱乐与自我探索，不构成任何专业心理评估或诊断。</p>
+      </div>
+    </section>
+
+    <!-- ============ 视图：答题 ============ -->
+    <section class="view" id="view-quiz" data-route="quiz">
+      <div class="quiz-head">
+        <div class="quiz-top">
+          <span class="label">心境笺 · 逐题作答</span>
+          <span class="count" id="quiz-count">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-eyebrow" id="q-eyebrow">其 一</div>
+        <h2 id="q-text"></h2>
+        <div class="options" id="q-options"></div>
+      </div>
+
+      <div class="quiz-foot">
+        <button class="btn-ghost hidden" id="btn-prev">上一题</button>
+        <span class="quiz-tip">凭第一直觉选择最接近的想法</span>
+        <button class="btn-next" id="btn-next" disabled>下一题</button>
+      </div>
+    </section>
+
+    <!-- ============ 视图：结果 ============ -->
+    <section class="view" id="view-result" data-route="result">
+      <div class="result">
+        <div class="result-header">
+          <div class="result-seal"><div class="seal-inner" id="result-seal">画像</div></div>
+          <div class="result-kicker">你的潜意识画像</div>
+          <div class="result-name" id="result-name"></div>
+          <div class="result-tag" id="result-tag"></div>
+          <p class="result-line" id="result-line"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>核心性格画像</h3>
+          <p id="result-portrait"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>潜意识分析</h3>
+          <p id="result-analysis"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>为什么测出这个结果</h3>
+          <p id="result-reason"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>隐藏优势</h3>
+          <p id="result-strength"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>容易忽略的问题</h3>
+          <p id="result-issue"></p>
+        </div>
+
+        <div class="result-card easter">
+          <h3>趣味彩蛋</h3>
+          <p id="result-easter"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>八维倾向分布</h3>
+          <div class="score-list" id="score-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-next" id="btn-copy">复制我的结果文案</button>
+          <button class="btn-ghost" id="btn-restart">重新测一次</button>
+          <p class="result-note">趣味测试 · 仅供娱乐，欢迎截图分享给朋友对照</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+/* ============ 维度定义 ============
+   SEC 安全感 / BEL 爱与归属 / CTR 掌控权 / FRE 自由 /
+   DGN 尊严 / VAL 自我价值 / REAL 真实的自己 / CHN 时间与机会
+   数组顺序同时作为同分次级判断优先级（靠前优先） */
+var DIMS = ["SEC", "BEL", "CTR", "FRE", "DGN", "VAL", "REAL", "CHN"];
+
+var DIM_LABEL = {
+  SEC: "安全感",
+  BEL: "爱与归属",
+  CTR: "掌控权",
+  FRE: "自主空间",
+  DGN: "尊严体面",
+  VAL: "自我价值",
+  REAL: "本真模样",
+  CHN: "时间与机会"
+};
+
+/* ============ 题目数据 ============ */
+var QUESTIONS = [
+  {
+    q: "周末难得清闲，你多半会怎么度过？",
+    opts: [
+      { t: "把屋子收拾妥帖，备齐日用，心里踏实", dim: "SEC" },
+      { t: "约上想念的人吃顿饭，说说近况", dim: "BEL" },
+      { t: "列好清单，想做的事一件件落实", dim: "CTR" },
+      { t: "学点新东西，把时间花在能长进的事上", dim: "VAL" }
+    ]
+  },
+  {
+    q: "收入到账后，你的第一念头通常是？",
+    opts: [
+      { t: "怎么花随自己心意，不想被预算框死", dim: "FRE" },
+      { t: "花在能撑场面、让人看得起的地方", dim: "DGN" },
+      { t: "投到能表达自己、符合喜好的事上", dim: "REAL" },
+      { t: "留作对接新路子的活动资金", dim: "CHN" }
+    ]
+  },
+  {
+    q: "搬到一个新住处，你最先琢磨什么？",
+    opts: [
+      { t: "周边生活是否便利，日子能不能安稳", dim: "SEC" },
+      { t: "能不能认识合得来的邻居", dim: "BEL" },
+      { t: "家具摆设怎么安排最顺手、最合节奏", dim: "CTR" },
+      { t: "这里能不能支持自己长期发展", dim: "VAL" }
+    ]
+  },
+  {
+    q: "睡前刷手机，你最容易停留在哪类内容？",
+    opts: [
+      { t: "轻松自在、不用动脑子的消遣", dim: "FRE" },
+      { t: "能长见识、显得有品位的内容", dim: "DGN" },
+      { t: "小众爱好、表达自我的人和事", dim: "REAL" },
+      { t: "行业动态、新出现的可能性", dim: "CHN" }
+    ]
+  },
+  {
+    q: "家里旧物件坏了，你通常怎么处理？",
+    opts: [
+      { t: "尽快修好，别影响日常运转", dim: "SEC" },
+      { t: "喊上熟人帮忙，边忙活边聊天", dim: "BEL" },
+      { t: "先评估维修成本，再决定去留", dim: "CTR" },
+      { t: "看看能不能升级成更能提升效率的款式", dim: "VAL" }
+    ]
+  },
+  {
+    q: "安排一次出行，你的习惯更接近？",
+    opts: [
+      { t: "不做详细攻略，走到哪算哪", dim: "FRE" },
+      { t: "行头住宿安排得体面些", dim: "DGN" },
+      { t: "挑一处符合自己心境的地方住下", dim: "REAL" },
+      { t: "顺路看看有没有值得对接的新路子", dim: "CHN" }
+    ]
+  },
+  {
+    q: "一天结束，你最希望自己处于什么状态？",
+    opts: [
+      { t: "日子平稳，没有悬着没着落的事", dim: "SEC" },
+      { t: "和身边人处得融洽，心里暖和", dim: "BEL" },
+      { t: "事情按预期推进，节奏在自己手里", dim: "CTR" },
+      { t: "今天有一点看得见的长进", dim: "VAL" }
+    ]
+  },
+  {
+    q: "在一群不太熟的人中间，你通常？",
+    opts: [
+      { t: "保持距离，不被人情绑定", dim: "FRE" },
+      { t: "留意自己言行是否得体、被尊重", dim: "DGN" },
+      { t: "不想勉强自己合群，做本来的样子", dim: "REAL" },
+      { t: "观察谁可能对自己有帮助", dim: "CHN" }
+    ]
+  },
+  {
+    q: "朋友许久没联系你，你常会想？",
+    opts: [
+      { t: "各自忙碌，保持平常心就好", dim: "SEC" },
+      { t: "这段关系是不是慢慢淡了", dim: "BEL" },
+      { t: "各自有事，不必主动揣测", dim: "CTR" },
+      { t: "这段相处能不能彼此成就", dim: "VAL" }
+    ]
+  },
+  {
+    q: "群里大家都附和一个观点，你并不认同，会？",
+    opts: [
+      { t: "不想卷入讨论，随他们去", dim: "FRE" },
+      { t: "先权衡表态对自己形象的影响", dim: "DGN" },
+      { t: "有保留地说出真实想法，不违心附和", dim: "REAL" },
+      { t: "观察风向，再决定要不要开口", dim: "CHN" }
+    ]
+  },
+  {
+    q: "别人对你的评价，你最在意哪一点？",
+    opts: [
+      { t: "自己在旁人眼里是否可靠稳妥", dim: "SEC" },
+      { t: "有没有被喜欢、被接纳", dim: "BEL" },
+      { t: "评价是否客观，符不符合事实", dim: "CTR" },
+      { t: "评价能不能帮自己看清成长空间", dim: "VAL" }
+    ]
+  },
+  {
+    q: "一场社交散场后，你常常觉得？",
+    opts: [
+      { t: "终于松一口气，不用再应付谁", dim: "FRE" },
+      { t: "自己给大家留下的印象体不体面", dim: "DGN" },
+      { t: "庆幸可以做回自己，不用扮演谁", dim: "REAL" },
+      { t: "有没有认识到有用的人脉资源", dim: "CHN" }
+    ]
+  },
+  {
+    q: "遇到合不来的人，你一般会？",
+    opts: [
+      { t: "保持距离，避免起冲突", dim: "SEC" },
+      { t: "尽量缓和，不让关系变僵", dim: "BEL" },
+      { t: "表面维持，心里划清界限", dim: "CTR" },
+      { t: "看看对方身上有没有可取之处", dim: "VAL" }
+    ]
+  },
+  {
+    q: "朋友落难来找你，你先掂量什么？",
+    opts: [
+      { t: "会不会被这件事长期拖住", dim: "FRE" },
+      { t: "帮了之后自己在关系里的位置如何", dim: "DGN" },
+      { t: "帮忙会不会委屈自己的原则", dim: "REAL" },
+      { t: "这段往来能不能带来长远资源", dim: "CHN" }
+    ]
+  },
+  {
+    q: "深夜情绪低落时，你最想抓住什么？",
+    opts: [
+      { t: "把环境收拾稳妥，心里落回实处", dim: "SEC" },
+      { t: "一份确定的陪伴和安慰", dim: "BEL" },
+      { t: "把局面理清楚，找到下一步怎么办", dim: "CTR" },
+      { t: "一个能让自己重新站稳的目标", dim: "VAL" }
+    ]
+  },
+  {
+    q: "看到别人过得很好，你心里最先冒出来的是？",
+    opts: [
+      { t: "不拿别人的节奏绑架自己", dim: "FRE" },
+      { t: "会不会显得自己不如人", dim: "DGN" },
+      { t: "按自己的步调生活就好", dim: "REAL" },
+      { t: "怕自己被落下，错过这班车", dim: "CHN" }
+    ]
+  },
+  {
+    q: "被人否定的时候，你最难消化的是？",
+    opts: [
+      { t: "自己的判断和安排被一并推翻", dim: "SEC" },
+      { t: "对方是不是不再站在自己这边", dim: "BEL" },
+      { t: "谁对谁错，想把道理讲清楚", dim: "CTR" },
+      { t: "自己的能力和努力被一并看低", dim: "VAL" }
+    ]
+  },
+  {
+    q: "压力大到快撑不住时，你最怕自己？",
+    opts: [
+      { t: "被责任和人情绑得脱不开身", dim: "FRE" },
+      { t: "撑不住场面，让人看了笑话", dim: "DGN" },
+      { t: "随波逐流，活成别人期待的样子", dim: "REAL" },
+      { t: "错过关键窗口，被时代甩下", dim: "CHN" }
+    ]
+  },
+  {
+    q: "忽然失去一件用惯的东西，你先慌的是？",
+    opts: [
+      { t: "生活保障出现了缺口", dim: "SEC" },
+      { t: "附着在它上面的回忆和陪伴没了", dim: "BEL" },
+      { t: "原有安排被打乱，不知如何补位", dim: "CTR" },
+      { t: "过去投入的精力打了折扣", dim: "VAL" }
+    ]
+  },
+  {
+    q: "一段关系让你反复内耗，你会更纠结？",
+    opts: [
+      { t: "想抽身却一直被拖着", dim: "FRE" },
+      { t: "自己在这段关系里是否被尊重", dim: "DGN" },
+      { t: "再这样下去会弄丢自己", dim: "REAL" },
+      { t: "继续耗着会不会耽误新的可能", dim: "CHN" }
+    ]
+  },
+  {
+    q: "等待一个不确定结果的过程里，你通常？",
+    opts: [
+      { t: "做好兜底打算，不怕最坏情况", dim: "SEC" },
+      { t: "问问身边人怎么看，寻求支持", dim: "BEL" },
+      { t: "做好两手准备，随时能接招", dim: "CTR" },
+      { t: "趁机打磨能力，结果之外留底牌", dim: "VAL" }
+    ]
+  },
+  {
+    q: "一件意料之外的事打乱计划，你的第一反应？",
+    opts: [
+      { t: "变局就变局，不必急着按原路走", dim: "FRE" },
+      { t: "不能在众人面前显得被动失了分寸", dim: "DGN" },
+      { t: "看看变化里有没有顺着本心的新方向", dim: "REAL" },
+      { t: "里面有没有藏着新的切口", dim: "CHN" }
+    ]
+  },
+  {
+    q: "答应别人之前，你最先想什么？",
+    opts: [
+      { t: "会不会把自己拖进麻烦里", dim: "SEC" },
+      { t: "拒绝会不会让对方失望", dim: "BEL" },
+      { t: "自己有没有精力接住这件事", dim: "CTR" },
+      { t: "这件事值不值得投入时间", dim: "VAL" }
+    ]
+  },
+  {
+    q: "走到半路发现路走错了，你会？",
+    opts: [
+      { t: "索性拐去没去过的方向看看", dim: "FRE" },
+      { t: "修正体面些，别让人看出慌乱", dim: "DGN" },
+      { t: "顺着心意选一条想走的路", dim: "REAL" },
+      { t: "看看这条岔路有没有新路子", dim: "CHN" }
+    ]
+  },
+  {
+    q: "做重大决定时，你最依赖什么？",
+    opts: [
+      { t: "过去验证过的稳妥经验", dim: "SEC" },
+      { t: "信任之人的意见与感受", dim: "BEL" },
+      { t: "自己梳理出的逻辑与判断", dim: "CTR" },
+      { t: "哪个选择更利于长期成长", dim: "VAL" }
+    ]
+  },
+  {
+    q: "规则和你的想法起了冲突，你倾向于？",
+    opts: [
+      { t: "不想被规则捆死，保留自己的余地", dim: "FRE" },
+      { t: "在规则内争取对等的待遇", dim: "DGN" },
+      { t: "按本心判断，不轻易被规训", dim: "REAL" },
+      { t: "在规则里找位置，争取有利方向", dim: "CHN" }
+    ]
+  },
+  {
+    q: "被安排接手一件完全陌生的事，你会？",
+    opts: [
+      { t: "担心做不好，先想好退路", dim: "SEC" },
+      { t: "怕拖团队后腿，先问清协作方式", dim: "BEL" },
+      { t: "快速摸清要点，做到心里有底", dim: "CTR" },
+      { t: "当成练手，能学到东西就值", dim: "VAL" }
+    ]
+  },
+  {
+    q: "别人托你帮一个明显过分的忙，你最难拒绝的原因是？",
+    opts: [
+      { t: "怕以后被这件事反复纠缠", dim: "FRE" },
+      { t: "怕回绝后落个不识大体的名声", dim: "DGN" },
+      { t: "违心答应的话自己会一直别扭", dim: "REAL" },
+      { t: "怕回绝后断掉一条人脉", dim: "CHN" }
+    ]
+  },
+  {
+    q: "你心里“成功”最接近下面哪一种？",
+    opts: [
+      { t: "日子踏实，少有后顾之忧", dim: "SEC" },
+      { t: "身边有爱、有知己，不孤单", dim: "BEL" },
+      { t: "生活在自己的规划与节奏里", dim: "CTR" },
+      { t: "做出能拿出手的成绩与专长", dim: "VAL" }
+    ]
+  },
+  {
+    q: "如果可以交换人生，你最舍不得现在的什么？",
+    opts: [
+      { t: "做自己、安排生活的自主空间", dim: "FRE" },
+      { t: "已经积累的名声与旁人尊重", dim: "DGN" },
+      { t: "原本的性情与人生方向", dim: "REAL" },
+      { t: "还没兑现的上升空间", dim: "CHN" }
+    ]
+  },
+  {
+    q: "空闲下来，你最愿意把时间投给？",
+    opts: [
+      { t: "让生活更稳妥的日常事务", dim: "SEC" },
+      { t: "维系亲密关系的相处陪伴", dim: "BEL" },
+      { t: "理顺待办与规划，消除混乱", dim: "CTR" },
+      { t: "钻研能形成专长的领域", dim: "VAL" }
+    ]
+  },
+  {
+    q: "与人合作时，你最看重？",
+    opts: [
+      { t: "双方互不干涉彼此的边界", dim: "FRE" },
+      { t: "彼此是否对等相待、互相尊重", dim: "DGN" },
+      { t: "合作是否保留各自的独立空间", dim: "REAL" },
+      { t: "合作能不能带来新的成长资源", dim: "CHN" }
+    ]
+  },
+  {
+    q: "你更愿意为什么样的东西长期坚持？",
+    opts: [
+      { t: "一套安稳可依赖的生活底盘", dim: "SEC" },
+      { t: "珍视的亲密关系和同行的人", dim: "BEL" },
+      { t: "一套自己认可的秩序与节奏", dim: "CTR" },
+      { t: "能积累出实绩的方向", dim: "VAL" }
+    ]
+  },
+  {
+    q: "面对一份稳定但乏味的安排，你会纠结？",
+    opts: [
+      { t: "会不会失去调动和选择的余地", dim: "FRE" },
+      { t: "这份安排说出去体不体面", dim: "DGN" },
+      { t: "会不会困住本来的性子", dim: "REAL" },
+      { t: "会不会错过外面的风口", dim: "CHN" }
+    ]
+  },
+  {
+    q: "面对未知的新环境，你的第一反应是？",
+    opts: [
+      { t: "安不安全、有没有兜底", dim: "SEC" },
+      { t: "能不能遇到合得来的人", dim: "BEL" },
+      { t: "先摸清规则和门道，再融入", dim: "CTR" },
+      { t: "这里能不能练出新的能力", dim: "VAL" }
+    ]
+  },
+  {
+    q: "环境发生大变化时，你最先担心？",
+    opts: [
+      { t: "新环境会不会有更多束缚", dim: "FRE" },
+      { t: "自己的处境会不会被人看轻", dim: "DGN" },
+      { t: "变来变去会不会弄丢本来样子", dim: "REAL" },
+      { t: "变化里的窗口稍纵即逝", dim: "CHN" }
+    ]
+  },
+  {
+    q: "回想过去的遗憾，最让你耿耿于怀的是？",
+    opts: [
+      { t: "当初没给自己留好后路", dim: "SEC" },
+      { t: "错过了珍惜自己的人", dim: "BEL" },
+      { t: "当时没把局面掌握在手里", dim: "CTR" },
+      { t: "没能把潜力真正发挥出来", dim: "VAL" }
+    ]
+  },
+  {
+    q: "如果只能保留一样人生选择，你会保？",
+    opts: [
+      { t: "不被打扰、自主安排的生活方式", dim: "FRE" },
+      { t: "做人的体面与被尊重的底气", dim: "DGN" },
+      { t: "做自己、不被定义的余地", dim: "REAL" },
+      { t: "还没落地的可能性", dim: "CHN" }
+    ]
+  },
+  {
+    q: "不确定的事情悬而未决，你心里常绷着的是？",
+    opts: [
+      { t: "万一最坏情况兜不住怎么办", dim: "SEC" },
+      { t: "会不会有人因此疏远自己", dim: "BEL" },
+      { t: "万一走向偏离预期怎么办", dim: "CTR" },
+      { t: "自己有没有为此备好实力", dim: "VAL" }
+    ]
+  },
+  {
+    q: "假如明天一切可以重来，你最想守住的是？",
+    opts: [
+      { t: "按自己意愿生活的选择权", dim: "FRE" },
+      { t: "一路走来赢得的认可与口碑", dim: "DGN" },
+      { t: "原本的性情与人生方向", dim: "REAL" },
+      { t: "还没兑现的可能与路子", dim: "CHN" }
+    ]
+  }
+];
+
+/* ============ 结果画像 ============ */
+var RESULTS = {
+  SEC: {
+    name: "最怕失去安稳与保障的人",
+    tag: "安全感型",
+    line: "你不是不敢往前走，只是想确保身后始终有一盏灯。",
+    portrait: "你做事习惯先留余地，消费和安排都偏稳妥，不喜欢计划外的突发状况；面对变化会先确认损失边界，日常里是旁人眼里可靠、能兜底的人。",
+    analysis: "对你而言，确定感比一时的风光更重要。内心深处相信“手里有余粮，心里才不慌”，所以会不断为未来预留缓冲，把生活搭成一道不易被冲垮的墙。",
+    reason: "在不少情境题里，你的选择都先落在稳妥、兜底、留退路的一侧；关系与机会再吸引人，你也会先确认最坏情况能不能承受。",
+    strength: "抗风险能力强，危机来临时最不容易乱阵脚；懂得居安思危，往往比旁人更早备好过冬的粮。",
+    issue: "容易把不确定等同于危险，有时会为了守住安稳，推开原本可以尝试的新可能。",
+    easter: "你的抽屉里大概有一笔应急备用金，或者手机里存着好几条“以防万一”的退路。"
+  },
+  BEL: {
+    name: "最怕失去陪伴与被需要的人",
+    tag: "归属型",
+    line: "你攒下的不是人脉，而是一个个舍不得走散的人。",
+    portrait: "你重情重义，习惯在关系里找安心感，相处时顾及他人感受；朋友低谷时你常在场，也很在意自己是否被惦记、被接纳。",
+    analysis: "亲密联结是你生活的锚。比起一个人赢，你更在意身边有没有懂自己、愿意同行的人；被冷落或被落下，比物质上的损失更让你难受。",
+    reason: "题目中面对关系、相处和社交的选择，你多次偏向维系、体谅与回应；即使利益面前，情感分量也常常排在前面。",
+    strength: "真诚是你最难得的辨识度，你让人觉得温暖可靠；长期经营下来，往往拥有旁人羡慕的旧交情。",
+    issue: "有时会为了不失去关系而勉强自己，把别人的需要放在自己的感受之前。",
+    easter: "你的聊天列表里躺着多年老友，逢年过节，你多半是主动发问候的那一个。"
+  },
+  CTR: {
+    name: "最怕局面脱离自己掌心的人",
+    tag: "掌控型",
+    line: "你要的不是输赢，而是每一步都走在自己的节奏里。",
+    portrait: "你条理清晰，凡事喜欢先规划再动手；遇到变化先抓主动权，把节奏拉回自己手里，对混乱和意外的容忍度较低。",
+    analysis: "秩序与可控感是你安心的来源。内心深处难以接受被环境或他人推着走，所以习惯提前布局、留好预案，让事情尽量落在自己可判断、可调整的范围内。",
+    reason: "在处理意外、合作与等待的题目里，你的选择多落在梳理、定计划、抓主动权一侧；局面一旦失控，你的紧绷感会比旁人更明显。",
+    strength: "执行力与条理性出众，复杂局面里天然像个主心骨；计划一旦定下，落地概率通常比别人高。",
+    issue: "容易把“失控”看得过重，有时抓得太紧，反而留给意外和别人配合的空间不够。",
+    easter: "你的备忘录和清单大概排得整整齐齐，计划被打乱时，你会比丢了东西还难受。"
+  },
+  FRE: {
+    name: "最怕被生活困住的人",
+    tag: "自主型",
+    line: "你可以走很远，但前提是路是自己选的。",
+    portrait: "你反感束缚，需要充足的私人空间，不喜欢被催、被安排、被人情绑定；独处时恢复得很快，也愿意尝试不同的活法。",
+    analysis: "自主与选择余地是你心里的硬底线。比起别人眼里的安稳，你更在意能不能按自己的意愿安排生活；一旦感到前路只剩一条无法回头的路，你会格外窒息。",
+    reason: "面对安排、合作与变化的情境，你多次偏向保留退路、维持距离、不被关系拖住；空间感比短期收益更影响你的判断。",
+    strength: "适应力强，不困于单一模式；越是开放的环境，越能长出自己的节奏，也敢为想要的生活调整方向。",
+    issue: "有时会把必要的责任和承诺也当成束缚，回避需要长期投入的联结。",
+    easter: "你对“被安排得明明白白”大概有些过敏，假期里最爽的，是半天没人找你的那段时间。"
+  },
+  DGN: {
+    name: "最怕被轻视与不被尊重的人",
+    tag: "尊严型",
+    line: "你可以输，但站着输，也是一种体面。",
+    portrait: "你自尊感强，在意评价与声望，不服输；重视规则内的体面，不喜欢失态，关键时刻撑得住场面。",
+    analysis: "被理解、被对等相待，是你内心很重要的秩序。你可以接受事情难，但难以接受被看轻、付出不被看见；尊重感一旦受损，会比吃亏本身更让你记挂。",
+    reason: "在评价、社交与被否定的题目里，你的选择多次落在维护形象、顾及体面与对等相待的一侧。",
+    strength: "好胜心容易转化为上进心，你会为配得上那份认可持续精进；有荣誉感约束自己，做事有分寸、有底线。",
+    issue: "有时会把善意的提醒也听成否定，为了面子硬撑，不肯先低头示弱。",
+    easter: "你私下会反复回想某次“没发挥好”的场面，比谁都在意自己留下的印象。"
+  },
+  VAL: {
+    name: "最怕变得平庸的人",
+    tag: "价值型",
+    line: "你怕的不是慢，而是有一天配不上曾经的野心。",
+    portrait: "你目标感强，重视能力积累与实绩，愿意为长期成长下注；对“来不及、赶不上”有天然的紧迫感，不安于停在原地。",
+    analysis: "自我价值来自能拿出手的能力和持续长进。内心深处担心努力多年却仍没靠近理想，所以不断给自己加码，用成长确认自己没有被浪费。",
+    reason: "在学习、合作与选择类题目里，你的选择多落在提升能力、积累实绩、判断发展空间的一侧；成长上限比眼前轻松更影响你的取舍。",
+    strength: "内驱力足，嗅觉敏锐，新环境里总是先试探机会的那个人；长期投入后，能力壁垒往往比别人扎实。",
+    issue: "容易用成绩衡量全部的自己，暂时的停顿或休息，也会被你误判成掉队。",
+    easter: "你的收藏夹里大概率躺着“以后用得上”的技能资料，怕停止长进，是你最大的收藏动机。"
+  },
+  REAL: {
+    name: "最怕活成别人期待的人",
+    tag: "本真型",
+    line: "全世界都可以催你长大，唯独你不想换掉自己。",
+    portrait: "你忠于内心，有强烈的自我表达欲，反感被定义、被同化；外界标准很难真正左右你，违心迎合会让你别扭很久。",
+    analysis: "成为自己，是你内心最核心的排序。比起活成别人认可的样子，你更在意有没有保留原本的性情与判断；失去真实感，比过得普通更让你不安。",
+    reason: "在合群、关系与选择类题目中，你的选择多次落在守住本心、保留边界、不勉强附和的一侧。",
+    strength: "内驱力独特，不容易被环境裹挟；一旦找到真正热爱的事，能长出属于自己的辨识度和不可替代性。",
+    issue: "有时会把必要的妥协视为背叛自己，在需要融入的场合显得不够灵活。",
+    easter: "你心里大概藏着一个“真正想成为的样子”，并且偷偷为它留了一个位置。"
+  },
+  CHN: {
+    name: "最怕错过人生窗口的人",
+    tag: "机会型",
+    line: "你不是贪心，只是怕这辈子没把自己的可能性活出来。",
+    portrait: "你对成长和上升空间敏感，环境变化时总能先一步找新路径；愿意为长期价值提前付出，对遗憾和人生进度格外在意。",
+    analysis: "你怕的不是当下辛苦，而是时间流逝后，想要的人生仍没靠近。内心有一张无形的时间表，担心错过这班车，以后就只剩旁观别人的生活。",
+    reason: "面对变化、选择与未来的题目里，你多次权衡可能性、窗口与上升空间；错过机会比当下吃亏更让你记挂。",
+    strength: "行动力足，上限高，敢于为可能性下注；越是变动的环境，越容易先找到新的切口。",
+    issue: "容易被“进度焦虑”推着走，有时没分清哪些是真机会，哪些只是怕来不及。",
+    easter: "你大概收藏过不少“以后要做”的清单，截止日期一靠近，心里就先紧一下。"
+  }
+};
+
+/* ============ 状态与路由 ============ */
+var state = {
+  index: 0,
+  started: false,
+  answers: new Array(QUESTIONS.length).fill(null)
+};
+
+/* ============ 锁屏验证 ============ */
+var AUTH_KEY = "mindtest_authed";
+var AUTH_PWD = "1207";
+var authed = false;
+
+try {
+  authed = sessionStorage.getItem(AUTH_KEY) === "1";
+} catch (e) {
+  authed = false;
+}
+
+var lockScreen = document.getElementById("view-lock");
+var lockPwd = document.getElementById("lock-pwd");
+var lockError = document.getElementById("lock-error");
+var togglePwd = document.getElementById("toggle-pwd");
+var iconEye = document.getElementById("icon-eye");
+var iconEyeOff = document.getElementById("icon-eye-off");
+
+function showLock() {
+  lockScreen.classList.remove("unlocked");
+  Object.keys(views).forEach(function (key) { views[key].classList.remove("active"); });
+}
+
+function unlockTest() {
+  authed = true;
+  try { sessionStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
+  lockScreen.classList.add("unlocked");
+  document.querySelector(".wrap").classList.add("fade-in");
+  location.hash = "home";
+  route();
+}
+
+function submitPassword() {
+  var value = (lockPwd.value || "").trim();
+  if (value === AUTH_PWD) {
+    lockError.classList.remove("show");
+    unlockTest();
+  } else {
+    lockError.classList.add("show");
+    lockPwd.value = "";
+    lockPwd.focus();
+  }
+}
+
+togglePwd.addEventListener("click", function () {
+  var isPwd = lockPwd.type === "password";
+  lockPwd.type = isPwd ? "text" : "password";
+  iconEye.style.display = isPwd ? "none" : "block";
+  iconEyeOff.style.display = isPwd ? "block" : "none";
+  lockPwd.focus();
+});
+
+lockPwd.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitPassword();
+  }
+});
+
+document.getElementById("btn-enter").addEventListener("click", submitPassword);
+
+var views = {
+  home: document.getElementById("view-home"),
+  quiz: document.getElementById("view-quiz"),
+  result: document.getElementById("view-result")
+};
+
+function showView(name) {
+  Object.keys(views).forEach(function (key) {
+    views[key].classList.toggle("active", key === name);
+  });
+}
+
+function route() {
+  if (!authed) {
+    showLock();
+    return;
+  }
+  var hash = location.hash.replace("#", "") || "home";
+  if (hash === "quiz" && !state.started) hash = "home";
+  showView(hash);
+  if (hash === "quiz") renderQuestion();
+  if (hash === "result") renderResult();
+}
+
+/* ============ 答题渲染 ============ */
+var CN_NUM = ["一","二","三","四","五","六","七","八","九","十",
+  "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
+  "二十一","二十二","二十三","二十四","二十五","二十六","二十七","二十八","二十九","三十",
+  "三十一","三十二","三十三","三十四","三十五","三十六","三十七","三十八","三十九","四十"];
+
+function renderQuestion() {
+  var i = state.index;
+  var q = QUESTIONS[i];
+
+  document.getElementById("quiz-count").textContent = (i + 1) + " / " + QUESTIONS.length;
+  document.getElementById("progress-fill").style.width = (i / QUESTIONS.length * 100) + "%";
+  document.getElementById("q-eyebrow").textContent = "其 " + CN_NUM[i];
+  document.getElementById("q-text").textContent = q.q;
+
+  var box = document.getElementById("q-options");
+  box.innerHTML = "";
+  var letters = ["A", "B", "C", "D"];
+
+  q.opts.forEach(function (opt, j) {
+    var btn = document.createElement("button");
+    btn.className = "option";
+    if (state.answers[i] === j) btn.classList.add("selected");
+
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = letters[j];
+
+    var text = document.createElement("span");
+    text.textContent = opt.t;
+
+    btn.appendChild(badge);
+    btn.appendChild(text);
+    btn.addEventListener("click", function () { chooseOption(j); });
+    box.appendChild(btn);
+  });
+
+  document.getElementById("btn-prev").classList.toggle("hidden", i === 0);
+  updateNextButton();
+}
+
+function chooseOption(j) {
+  state.answers[state.index] = j;
+  var buttons = document.querySelectorAll(".option");
+  buttons.forEach(function (b, idx) {
+    b.classList.toggle("selected", idx === j);
+  });
+  updateNextButton();
+}
+
+function updateNextButton() {
+  var picked = state.answers[state.index] !== null;
+  var btn = document.getElementById("btn-next");
+  btn.disabled = !picked;
+  btn.textContent = state.index === QUESTIONS.length - 1 ? "查看结果" : "下一题";
+}
+
+document.getElementById("btn-prev").addEventListener("click", function () {
+  if (state.index > 0) {
+    state.index -= 1;
+    renderQuestion();
+  }
+});
+
+document.getElementById("btn-next").addEventListener("click", function () {
+  if (state.answers[state.index] === null) return;
+  if (state.index < QUESTIONS.length - 1) {
+    state.index += 1;
+    renderQuestion();
+  } else {
+    location.hash = "result";
+  }
+});
+
+/* ============ 评分与结果 ============ */
+function calcResult() {
+  var scores = {};
+  DIMS.forEach(function (d) { scores[d] = 0; });
+
+  QUESTIONS.forEach(function (q, i) {
+    var picked = state.answers[i];
+    if (picked === null || picked === undefined) return;
+    scores[q.opts[picked].dim] += 2;
+  });
+
+  /* 同分次级判断：按 DIMS 数组顺序取最靠前的维度 */
+  var best = DIMS[0];
+  DIMS.forEach(function (d) {
+    if (scores[d] > scores[best]) best = d;
+  });
+  return { key: best, scores: scores };
+}
+
+function renderResult() {
+  var result = calcResult();
+  var r = RESULTS[result.key];
+  var maxScore = QUESTIONS.length * 2;
+
+  document.getElementById("result-seal").textContent = r.tag;
+  document.getElementById("result-name").textContent = r.name;
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-line").textContent = r.line;
+  document.getElementById("result-portrait").textContent = r.portrait;
+  document.getElementById("result-analysis").textContent = r.analysis;
+  document.getElementById("result-reason").textContent = r.reason;
+  document.getElementById("result-strength").textContent = r.strength;
+  document.getElementById("result-issue").textContent = r.issue;
+  document.getElementById("result-easter").textContent = r.easter;
+
+  var list = document.getElementById("score-list");
+  list.innerHTML = "";
+  DIMS.forEach(function (d) {
+    var row = document.createElement("div");
+    row.className = "score-row" + (d === result.key ? " main" : "");
+
+    var top = document.createElement("div");
+    top.className = "score-top";
+    var nameSpan = document.createElement("span");
+    nameSpan.textContent = DIM_LABEL[d];
+    var scoreSpan = document.createElement("span");
+    scoreSpan.textContent = result.scores[d] + " 分";
+    top.appendChild(nameSpan);
+    top.appendChild(scoreSpan);
+
+    var bar = document.createElement("div");
+    bar.className = "score-bar";
+    var fill = document.createElement("div");
+    fill.className = "fill";
+    fill.style.width = (result.scores[d] / maxScore * 100) + "%";
+    bar.appendChild(fill);
+
+    row.appendChild(top);
+    row.appendChild(bar);
+    list.appendChild(row);
+  });
+}
+
+/* ============ 分享文案 ============ */
+function buildShareText() {
+  var result = calcResult();
+  var r = RESULTS[result.key];
+  return "【我的潜意识画像】最怕失去：" + r.name + "\n" +
+    r.line + "\n" +
+    "测测你内心最在意、最害怕失去的是什么？\n" +
+    "（趣味测试，仅供娱乐）";
+}
+
+document.getElementById("btn-copy").addEventListener("click", function () {
+  var text = buildShareText();
+  var btn = this;
+
+  function fallbackCopy() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = "已复制，去粘贴分享吧";
+    setTimeout(function () { btn.textContent = original; }, 2000);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {
+      fallbackCopy();
+      done();
+    });
+  } else {
+    fallbackCopy();
+    done();
+  }
+});
+
+/* ============ 流程控制 ============ */
+document.getElementById("btn-start").addEventListener("click", function () {
+  state.index = 0;
+  state.started = true;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  location.hash = "quiz";
+});
+
+document.getElementById("btn-restart").addEventListener("click", function () {
+  state.index = 0;
+  state.started = false;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  location.hash = "home";
+});
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
